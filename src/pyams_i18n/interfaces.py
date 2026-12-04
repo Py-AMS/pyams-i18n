@@ -67,7 +67,7 @@ class INegotiator(Interface):
 
     cache_enabled = Bool(title=_("Language caching enabled"),
                          description=_("Language caching enabled (per request)"),
-                         required=True,
+                         required=False,
                          default=False)
 
     @invariant

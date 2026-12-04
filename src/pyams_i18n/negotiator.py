@@ -31,7 +31,7 @@ from pyams_i18n.interfaces import INegotiator, LANGUAGE_CACHE_KEY
 from pyams_utils.adapter import ContextRequestAdapter, adapter_config
 from pyams_utils.i18n import get_browser_language
 from pyams_utils.registry import query_utility, utility_config
-
+from pyams_utils.request import get_param
 
 __docformat__ = 'restructuredtext'
 
@@ -53,8 +53,9 @@ class Negotiator(Persistent, Contained):
         """See :intf:`INegotiator`"""
 
         # lang parameter, if defined, is of higher priority
-        if 'lang' in request.params:
-            return request.params['lang']
+        lang = get_param(request, 'lang')
+        if lang is not None:
+            return lang
 
         policies = self.policy.split(' --> ')
         for policy in policies:

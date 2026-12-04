@@ -59,7 +59,7 @@ class I18nAttributeAdapter(ContextAdapter):
         if lang is None:
             if request is None:
                 request = check_request()
-            lang = request.params.get('lang') or request.locale_name
+            lang = request.get_param('lang') or request.locale_name
         return result.get(lang, default)
 
     def query_attribute(self, attribute, lang=None, request=None, default=None):
@@ -73,7 +73,7 @@ class I18nAttributeAdapter(ContextAdapter):
         if lang is None:
             if request is None:
                 request = check_request()
-            lang = request.params.get('lang') or request.locale_name
+            lang = request.get_param('lang') or request.locale_name
         value = result.get(lang)
         if not value:
             if default:

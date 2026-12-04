@@ -16,7 +16,8 @@ Site upgrade
 
 PyAMS_i18n provides a site generation utility, which automatically create a negotiator utility:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 
